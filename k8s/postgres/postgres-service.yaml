@@ -1,0 +1,25 @@
+# Internal Kubernetes Service for PostgreSQL.
+#
+# Other Pods in the kubernetes-mastery namespace will be able
+# to reach PostgreSQL using:
+#
+# postgresql:5432
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: postgresql
+  namespace: kubernetes-mastery
+
+spec:
+  # ClusterIP exposes PostgreSQL only inside the Kubernetes cluster.
+  type: ClusterIP
+
+  selector:
+    app: postgresql
+
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
