@@ -1,0 +1,54 @@
+# ============================================================
+# Kubernetes Mastery - Editor Configuration
+# ============================================================
+#
+# EditorConfig provides consistent formatting behavior across
+# VS Code, PyCharm, and other compatible editors.
+# ============================================================
+root = true
+# ------------------------------------------------------------
+# Default configuration
+# ------------------------------------------------------------
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+[*.py]
+indent_style = space
+indent_size = 4
+# ------------------------------------------------------------
+# JavaScript / TypeScript / JSON
+# ------------------------------------------------------------
+[*.{js,jsx,ts,tsx,json}]
+indent_style = space
+indent_size = 2
+# ------------------------------------------------------------
+# YAML
+# ------------------------------------------------------------
+# Kubernetes YAML will use two spaces for indentation.
+# YAML indentation represents hierarchy, so consistency is
+# especially important for Kubernetes manifests.
+[*.{yaml,yml}]
+indent_style = space
+indent_size = 2
+# ------------------------------------------------------------
+# Markdown
+# ------------------------------------------------------------
+[*.md]
+trim_trailing_whitespace = false
+# ------------------------------------------------------------
+# Shell Scripts
+# ------------------------------------------------------------
+[*.sh]
+indent_style = space
+indent_size = 2
+# ------------------------------------------------------------
+# Dockerfile
+# ------------------------------------------------------------
+[Dockerfile]
+indent_style = space
+indent_size = 2
