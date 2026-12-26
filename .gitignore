@@ -1,0 +1,130 @@
+# ============================================================
+# Kubernetes Mastery - Git Ignore Rules
+# ============================================================
+#
+# This repository contains a React/Vite frontend, Python/FastAPI
+# backend, Docker configuration, Kubernetes manifests, Helm,
+# Kustomize, CI/CD configuration, and AWS-related project files.
+#
+# Sensitive credentials, local environments, generated files,
+# dependency directories, and build artifacts must not be committed.
+# ============================================================
+# ------------------------------------------------------------
+# Environment and Secret Files
+# ------------------------------------------------------------
+# Environment files commonly contain passwords, API keys,
+# database credentials, tokens, and other sensitive values.
+.env
+.env.*
+!.env.example
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+# Python virtual environments
+.venv/
+venv/
+env/
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Packaging/build output
+build/
+dist/
+*.egg-info/
+# ------------------------------------------------------------
+# Node.js / React / Vite
+# ------------------------------------------------------------
+# Installed Node.js dependencies should be recreated with npm
+# rather than committed to Git.
+node_modules/
+# Frontend build output
+dist/
+# Vite cache
+.vite/
+# npm debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+# ------------------------------------------------------------
+# Test and Coverage Output
+# ------------------------------------------------------------
+coverage/
+.nyc_output/
+# ------------------------------------------------------------
+# Docker
+# ------------------------------------------------------------
+# Local Docker override files may contain machine-specific
+# configuration and should not be committed unless explicitly
+# required by the project.
+docker-compose.override.yml
+# ------------------------------------------------------------
+# Kubernetes Local/Generated Files
+# ------------------------------------------------------------
+# Local kubeconfig files can contain cluster credentials and
+# certificates. Never commit a personal kubeconfig.
+kubeconfig
+kubeconfig.*
+*.kubeconfig
+# Local Kubernetes tool output
+
+.kube/
+# ------------------------------------------------------------
+# Terraform / Infrastructure Tooling
+# ------------------------------------------------------------
+# Terraform state can contain sensitive infrastructure data.
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+# ------------------------------------------------------------
+# AWS CLI / Local Credentials
+# ------------------------------------------------------------
+# Never commit AWS credentials or local AWS configuration.
+.aws/
+credentials
+config
+# ------------------------------------------------------------
+# IDE / Editor Files
+# ------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+# ------------------------------------------------------------
+# Operating System Files
+# ------------------------------------------------------------
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+Desktop.ini
+# macOS
+.DS_Store
+# Linux
+*~
+# ------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------
+*.log
+logs/
+# ------------------------------------------------------------
+# Temporary Files
+# ------------------------------------------------------------
+*.tmp
+*.temp
+*.swp
+*.swo
+# ------------------------------------------------------------
+# Generated Documentation / Reports
+# ------------------------------------------------------------
+*.generated
