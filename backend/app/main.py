@@ -1,15 +1,22 @@
-from dotenv import load_dotenv
 from fastapi import FastAPI
+from app import config
 from app.database import get_database_connection
 
-load_dotenv()
+# Create the FastAPI application.
+#
+# The application name comes from the centralized
+# configuration module.
 
 app = FastAPI(
-    title="Kubernetes Mastery API",
+    title=config.APP_NAME,
     description="Backend API for the Kubernetes Mastery application.",
     version="0.1.0",
 )
 
+
+# Basic application endpoint.
+#
+# Confirms that the FastAPI application is running.
 
 @app.get("/")
 def read_root() -> dict[str, str]:
@@ -20,12 +27,21 @@ def read_root() -> dict[str, str]:
     }
 
 
+# Backend health endpoint.
+#
+# Checks whether the FastAPI application is running.
+
 @app.get("/health")
 def health_check() -> dict[str, str]:
     return {
         "status": "healthy",
     }
 
+
+# Database health endpoint.
+#
+# Verifies that FastAPI can connect to PostgreSQL
+# and execute a database query.
 
 @app.get("/health/database")
 def database_health_check() -> dict[str, str]:
